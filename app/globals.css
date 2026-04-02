@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-on-background: #e8e0f0;
+  --color-surface: #0f0f1a;
+  --color-on-error-container: #ffa0a0;
+  --color-surface-bright: #1a1a2e;
+  --color-outline-variant: #302840;
+  --color-inverse-on-surface: #0a0a12;
+  --color-primary-fixed-dim: #ff80aa;
+  --color-primary-fixed: #ffe0ec;
+  --color-surface-tint: #ff2d78;
+  --color-on-secondary-fixed: #001a1a;
+  --color-secondary-fixed: #c0fff4;
+  --color-on-primary: #1a0010;
+  --color-tertiary-container: #665200;
+  --color-on-primary-fixed: #3d0020;
+  --color-on-primary-container: #ffe0ec;
+  --color-on-tertiary-fixed: #1a1000;
+  --color-secondary-fixed-dim: #00e6b8;
+  --color-error: #ff4444;
+  --color-inverse-primary: #8c0038;
+  --color-on-surface: #e8e0f0;
+  --color-on-tertiary-container: #fff0c0;
+  --color-primary: #ff2d78;
+  --color-inverse-surface: #e8e0f0;
+  --color-on-primary-fixed-variant: #8c0038;
+  --color-error-container: #3d0f0f;
+  --color-background: #0a0a12;
+  --color-secondary: #00ffcc;
+  --color-surface-dim: #0f0f1a;
+  --color-surface-container-low: #111118;
+  --color-surface-container: #141422;
+  --color-tertiary: #ffe04a;
+  --color-surface-variant: #1e1e30;
+  --color-surface-container-highest: #28283e;
+  --color-on-tertiary: #1a1000;
+  --color-tertiary-fixed-dim: #ffe04a;
+  --color-on-surface-variant: #a098b0;
+  --color-on-secondary: #001a1a;
+  --color-on-error: #1a0000;
+  --color-on-secondary-fixed-variant: #004d4d;
+  --color-primary-container: #b3004e;
+  --color-tertiary-fixed: #fff0c0;
+  --color-on-tertiary-fixed-variant: #665200;
+  --color-on-secondary-container: #c0fff4;
+  --color-surface-container-lowest: #0a0a12;
+  --color-secondary-container: #004d3d;
+  --color-surface-container-high: #1e1e30;
+  --color-outline: #5a5068;
+
+  --font-headline: var(--font-sora);
+  --font-body: var(--font-inter);
+  --font-label: var(--font-space-grotesk);
+
+  --radius: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .neon-text-primary { text-shadow: 0 0 8px var(--color-primary); }
+  .neon-text-secondary { text-shadow: 0 0 8px var(--color-secondary); }
+  .neon-border-primary { border: 1px solid rgba(255, 45, 120, 0.5); box-shadow: inset 0 0 12px rgba(255, 45, 120, 0.1); }
+  .neon-border-secondary { border: 1px solid rgba(0, 255, 204, 0.5); box-shadow: inset 0 0 12px rgba(0, 255, 204, 0.1); }
+  .scanlines {
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+      background-size: 100% 2px, 3px 100%;
+  }
 }
